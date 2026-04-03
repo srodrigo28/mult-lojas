@@ -1,0 +1,136 @@
+import { Product } from '../types';
+import { CATEGORIES } from './categories';
+import { DEFAULT_STORE } from './stores';
+
+const rostoCategory = CATEGORIES.find((category) => category.id === 'cat-rosto');
+const perfumeCategory = CATEGORIES.find((category) => category.id === 'cat-perfume');
+const corpoCategory = CATEGORIES.find((category) => category.id === 'cat-corpo');
+
+if (!rostoCategory || !perfumeCategory || !corpoCategory) {
+  throw new Error('Catalog categories are not configured correctly.');
+}
+
+export const PRODUCTS: Product[] = [
+  {
+    id: 1,
+    storeId: DEFAULT_STORE.id,
+    categoryId: rostoCategory.id,
+    category: rostoCategory,
+    name: 'Natural Zensy - Herbal Breeze (Artesanal) - 50ml',
+    price: 10.9,
+    description: 'Cuide de si com o poder da natureza. O Desodorizante Natural Herbal Breeze da Zensy e um produto artesanal formulado para oferecer protecao eficaz e suave contra os odores.',
+    image: 'https://m.media-amazon.com/images/I/51E8XrtB3UL._AC_UF894,1000_QL80_.jpg',
+    images: [
+      'https://m.media-amazon.com/images/I/51E8XrtB3UL._AC_UF894,1000_QL80_.jpg',
+      'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=900',
+    ],
+    benefits: ['Anti-rugas', 'Hidratacao profunda', 'Brilho natural'],
+    details: ['Uso diario', 'Textura leve', 'Acabamento natural'],
+    stock: 18,
+    minStock: 6,
+    sku: 'LUM-ROS-001',
+    status: 'active',
+  },
+  {
+    id: 2,
+    storeId: DEFAULT_STORE.id,
+    categoryId: perfumeCategory.id,
+    category: perfumeCategory,
+    name: 'Natural Zensy 2 - Herbal Breeze (Artesanal) - 50ml',
+    price: 5.5,
+    description: 'Versao leve e refrescante para quem busca protecao diaria com um perfil aromatico suave.',
+    image: 'https://www.chemistwarehouse.com.au/_next/image?url=https%3A%2F%2Fstatic.chemistwarehouse.com.au%2Fams%2Fmedia%2Fpi%2F8451%2FADD5_800.jpg&w=3840&q=75',
+    images: [
+      'https://www.chemistwarehouse.com.au/_next/image?url=https%3A%2F%2Fstatic.chemistwarehouse.com.au%2Fams%2Fmedia%2Fpi%2F8451%2FADD5_800.jpg&w=3840&q=75',
+      'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=900',
+      'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=900',
+    ],
+    benefits: ['Longa duracao', 'Floral fresco', 'Exclusivo'],
+    details: ['Fragrancia leve', 'Uso casual', 'Fixacao suave'],
+    stock: 4,
+    minStock: 8,
+    sku: 'LUM-PER-002',
+    status: 'active',
+  },
+  {
+    id: 3,
+    storeId: DEFAULT_STORE.id,
+    categoryId: rostoCategory.id,
+    category: rostoCategory,
+    name: 'Creme Noturno Renovador',
+    price: 129,
+    description: 'Creme de tratamento noturno que atua na renovacao celular enquanto voce dorme.',
+    image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=400',
+    images: [
+      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=900',
+      'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&q=80&w=900',
+    ],
+    benefits: ['Renovacao celular', 'Textura leve', 'Nao oleoso'],
+    details: ['Aplicacao noturna', 'Rico em ativos', 'Pele mais uniforme'],
+    stock: 0,
+    minStock: 5,
+    sku: 'LUM-ROS-003',
+    status: 'active',
+  },
+  {
+    id: 4,
+    storeId: DEFAULT_STORE.id,
+    categoryId: perfumeCategory.id,
+    category: perfumeCategory,
+    name: 'Midnight Wood Eau de Parfum',
+    price: 310,
+    description: 'Perfume intenso e misterioso com notas de sandalo, cedro e pimenta preta.',
+    image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=400',
+    images: [
+      'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=900',
+      'https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&q=80&w=900',
+      'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&q=80&w=900',
+    ],
+    benefits: ['Amadeirado', 'Intenso', 'Marcante'],
+    details: ['Perfil noturno', 'Alta fixacao', 'Presenca sofisticada'],
+    stock: 9,
+    minStock: 3,
+    sku: 'LUM-PER-004',
+    status: 'active',
+  },
+  {
+    id: 5,
+    storeId: DEFAULT_STORE.id,
+    categoryId: rostoCategory.id,
+    category: rostoCategory,
+    name: 'Bruma Hidratante Revitalizante',
+    price: 89.9,
+    description: 'Spray refrescante rico em minerais para hidratar e fixar a maquiagem.',
+    image: 'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&q=80&w=400',
+    images: [
+      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&q=80&w=900',
+      'https://images.unsplash.com/photo-1556228578-dd0bbfaa18a6?auto=format&fit=crop&q=80&w=900',
+    ],
+    benefits: ['Refrescante', 'Fixador', 'Antipoluicao'],
+    details: ['Pode ser usada antes e depois da make', 'Sensacao de frescor', 'Formula leve'],
+    stock: 7,
+    minStock: 6,
+    sku: 'LUM-ROS-005',
+    status: 'active',
+  },
+  {
+    id: 6,
+    storeId: DEFAULT_STORE.id,
+    categoryId: corpoCategory.id,
+    category: corpoCategory,
+    name: 'Velvet Vanilla Body Lotion',
+    price: 95,
+    description: 'Locao corporal com toque aveludado e fragrancia adocicada de baunilha de Madagascar.',
+    image: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&q=80&w=400',
+    images: [
+      'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&q=80&w=900',
+      'https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&q=80&w=900',
+    ],
+    benefits: ['Pele macia', 'Aroma gourmand', 'Absorcao rapida'],
+    details: ['Uso corporal', 'Toque aveludado', 'Perfuma a pele'],
+    stock: 2,
+    minStock: 4,
+    sku: 'LUM-COR-006',
+    status: 'active',
+  },
+];
